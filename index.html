@@ -26,7 +26,7 @@
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
+      padding: 14px 20px;
       position: sticky;
       top: 0;
       z-index: 10;
@@ -59,7 +59,7 @@
     }
     .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .container { max-width: 1040px; margin: 0 auto; padding: 18px 20px 40px; }
-    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
     .search-row input {
       width: 100%;
       padding: 10px 12px;
@@ -80,6 +80,7 @@
       cursor: pointer;
     }
     .chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: bold; }
+    .summary { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
     .card {
       background: var(--surface);
@@ -111,7 +112,7 @@
     dialog {
       border: 1px solid var(--border);
       border-radius: 12px;
-      max-width: 600px;
+      max-width: 620px;
       width: calc(100% - 24px);
       padding: 0;
       background: var(--surface);
@@ -125,7 +126,7 @@
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
     pre { background: #f3efe6; padding: 10px; border-radius: 6px; overflow-x: auto; font-size: 12px; }
     @media print {
-      header, .controls, .modal-actions, dialog { display: none !important; }
+      header, .controls, .summary, .modal-actions, dialog { display: none !important; }
       @page { size: A4 portrait; margin: 10mm; }
       body { background: #fff; }
       .container { padding: 0; max-width: none; }
@@ -158,6 +159,7 @@
       <div class="tabs" id="catTabs"></div>
     </section>
 
+    <div class="summary" id="summary"></div>
     <main id="content" class="grid"></main>
   </div>
 
@@ -323,8 +325,8 @@
         id: "2024-03-r2", month: "2024-03", category: "主菜",
         title: "鯛の昆布〆", tags: ["天然真鯛", "背節", "昆布〆"],
         ingredients: "天然真鯛の背節を。",
-        steps: [],
-        memo: "手書きノート記載どおり（続きなし）。",
+        steps: ["手書きノート記載どおり（続きなし）。"],
+        memo: "「背節を。」で終了。",
         href: "recipes/2024-03.html#r2",
         svg: `<svg viewBox="0 0 120 80"><ellipse cx="60" cy="42" rx="38" ry="16" fill="#d9a5a0"/><path d="M28 42c16 9 48 9 64 0" stroke="#f7e6e4" stroke-width="4" fill="none"/><rect x="24" y="54" width="72" height="8" rx="4" fill="#3f6b45" opacity="0.8"/></svg>`
       },
@@ -382,8 +384,8 @@
         id: "2024-03-r7", month: "2024-03", category: "ご飯・汁物",
         title: "春のちらし寿司", tags: ["干しいたけ", "穴子", "菜の花"],
         ingredients: "干しいたけ、かんぴょう、油揚、錦糸卵、穴子、花れんこん、田麩（でんぶ）、菜の花など。",
-        steps: [],
-        memo: "手書きノート記載どおり。",
+        steps: ["手書きノート記載どおり。"],
+        memo: "具材・トッピングメモ。",
         href: "recipes/2024-03.html#r7",
         svg: `<svg viewBox="0 0 120 80"><path d="M20 44h80c0 18-17 28-40 28S20 62 20 44z" fill="#2c2824"/><ellipse cx="60" cy="44" rx="36" ry="12" fill="#f7e7a1"/><circle cx="44" cy="42" r="6" fill="#d97b93"/><circle cx="62" cy="46" r="5" fill="#4f6d4a"/><circle cx="76" cy="41" r="6" fill="#8b5a2b"/></svg>`
       },
@@ -409,6 +411,7 @@
 
     const catTabs = document.getElementById("catTabs");
     const content = document.getElementById("content");
+    const summary = document.getElementById("summary");
     const q = document.getElementById("q");
     const viewToggle = document.getElementById("viewToggle");
     const detailModal = document.getElementById("detailModal");
@@ -456,5 +459,50 @@
       });
 
       if (mode === "month") {
-        const months = [...new Set(RECIPES_DATA.map(r => r.month))];
-        content.innerHTML =
+        const months = [...new Set(RECIPES_DATA.map(r => r.month))].sort();
+        summary.textContent = `月別ノート：${months.length} か月分（全 ${RECIPES_DATA.length} 品）`;
+        content.innerHTML = months.map(m => {
+          const items = RECIPES_DATA.filter(r => r.month === m);
+          return `<a class="month-card" href="recipes/${m}.html">
+            <h3>${m} レシピ集</h3>
+            <div class="tags">全 ${items.length} 品（タップで月別・印刷ページへ）</div>
+          </a>`;
+        }).join("");
+        return;
+      }
+
+      summary.textContent = `表示中：${filtered.length} / ${RECIPES_DATA.length} 品`;
+      content.innerHTML = filtered.map(r => `
+        <article class="card" data-id="${r.id}">
+          <div class="thumb">${r.svg}</div>
+          <div class="card-body">
+            <div class="meta"><span>${r.month}</span><span>${r.category}</span></div>
+            <h3 class="card-title">${r.title}</h3>
+            <div class="tags">${r.tags.join("・")}</div>
+          </div>
+        </article>
+      `).join("");
+
+      content.querySelectorAll(".card").forEach(el => {
+        el.addEventListener("click", () => {
+          const target = RECIPES_DATA.find(r => r.id === el.dataset.id);
+          if (target) openDetail(target);
+        });
+      });
+    }
+
+    viewToggle.addEventListener("click", () => {
+      mode = mode === "list" ? "month" : "list";
+      viewToggle.textContent = mode === "list" ? "月別ノート表示" : "料理一覧表示";
+      render();
+    });
+    document.getElementById("guideBtn").addEventListener("click", () => {
+      document.getElementById("guideModal").showModal();
+    });
+    q.addEventListener("input", render);
+
+    renderTabs();
+    render();
+  </script>
+</body>
+</html>
