@@ -93,11 +93,11 @@
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
-    .thumb { width: 100%; height: 120px; background: #f3efe6; overflow: hidden; }
-    .thumb svg, .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb { width: 100%; height: 104px; background: #f3efe6; overflow: hidden; }
+    .thumb svg, .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-body { padding: 12px 14px; }
     .meta { font-size: 11px; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; }
-    .card-title { font-size: 16px; font-weight: bold; margin: 0 0 6px; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; }
+    .card-title { font-size: 16px; font-weight: bold; margin: 0 0 6px; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; color: var(--accent); }
     .tags { font-size: 12px; color: var(--muted); }
     .month-card {
       background: var(--surface);
@@ -124,7 +124,6 @@
     .modal-body ol { margin: 0 0 8px; padding-left: 18px; font-size: 13px; }
     .memo { background: #f6f1e7; border-left: 3px solid var(--accent); padding: 6px 8px; font-size: 12px; border-radius: 0 4px 4px 0; }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
-    pre { background: #f3efe6; padding: 10px; border-radius: 6px; overflow-x: auto; font-size: 12px; }
     @media print {
       header, .controls, .summary, .modal-actions, dialog { display: none !important; }
       @page { size: A4 portrait; margin: 10mm; }
@@ -132,7 +131,7 @@
       .container { padding: 0; max-width: none; }
       .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
       .card { break-inside: avoid; flex-direction: row; align-items: center; padding: 6px; box-shadow: none; }
-      .thumb { width: 64px; height: 64px; flex-shrink: 0; border-radius: 4px; }
+      .thumb { width: 64px; height: 52px; flex-shrink: 0; border-radius: 4px; }
       .card-body { padding: 0 0 0 8px; }
       .card-title { font-size: 12px; margin-bottom: 2px; }
       .meta, .tags { font-size: 9px; }
@@ -145,7 +144,6 @@
       <h1>手書きレシピ集</h1>
       <div class="header-actions">
         <button class="btn" id="viewToggle" type="button">月別ノート表示</button>
-        <button class="btn" id="guideBtn" type="button">追加手順</button>
         <button class="btn primary" type="button" onclick="window.print()">一覧を印刷</button>
       </div>
     </div>
@@ -158,7 +156,6 @@
       </div>
       <div class="tabs" id="catTabs"></div>
     </section>
-
     <div class="summary" id="summary"></div>
     <main id="content" class="grid"></main>
   </div>
@@ -167,343 +164,85 @@
     <div class="modal-body" id="detailContent"></div>
   </dialog>
 
-  <dialog id="guideModal">
-    <div class="modal-body">
-      <h2 style="margin-top:0;">レシピの追加手順</h2>
-      <p style="font-size:13px;">新しい月別HTMLを <code>recipes/</code> に追加し、<code>index.html</code> 内の <code>RECIPES_DATA</code> に追記してください。</p>
-      <pre>{
-  id: "2024-05-r1",
-  month: "2024-05",
-  category: "主菜",
-  title: "料理名",
-  tags: ["食材1", "食材2"],
-  ingredients: "材料・分量",
-  steps: ["手順1", "手順2"],
-  memo: "調理メモ",
-  href: "recipes/2024-05.html#r1",
-  svg: "&lt;svg viewBox='0 0 120 80'&gt;...&lt;/svg&gt;"
-}</pre>
-      <div class="modal-actions">
-        <button class="btn" type="button" onclick="document.getElementById('guideModal').close()">閉じる</button>
-      </div>
-    </div>
-  </dialog>
-
   <script>
     const RECIPES_DATA = [
-      {
-        id: "2023-11-r1", month: "2023-11", category: "ご飯・汁物",
-        title: "そば雑炊", tags: ["そば米", "鶏もも肉", "大根"],
-        ingredients: "そば米、大根、人参、里芋、鶏もも肉、しめじ、えのき、せり、だし汁、醤油・塩・酒（適量）",
-        steps: [
-          "そば米は水洗いし、ざるに上げて水気を切る。野菜・鶏もも肉は食べやすい大きさに切る。",
-          "鍋にだし汁を温め、下ごしらえした具材とそば米を加えて火が通るまで煮る。",
-          "調味料で味を調え、仕上げにせりを散らして火を止める。"
-        ],
-        memo: "煮込みすぎると粘りが出るので、仕上げのタイミングを調整する。",
-        href: "recipes/2023-11.html#r1",
-        svg: `<svg viewBox="0 0 120 80"><ellipse cx="60" cy="48" rx="42" ry="18" fill="#d9c6a5"/><path d="M22 44h76c0 18-16 28-38 28S22 62 22 44z" fill="#8b3a2b"/><circle cx="52" cy="45" r="5" fill="#4f6d4a"/><circle cx="70" cy="47" r="4" fill="#c96a3b"/></svg>`
-      },
-      {
-        id: "2023-11-r2", month: "2023-11", category: "主菜",
-        title: "〆鯖", tags: ["鯖", "米酢", "利尻昆布"],
-        ingredients: "真鯖、塩、米酢、砂糖、利尻昆布",
-        steps: [
-          "鯖に塩を振って1〜2時間おき、余分な水分を出す。",
-          "水洗いしてキッチンペーパーで水気を丁寧に拭き取る。",
-          "米酢・砂糖を合わせた調味液と利尻昆布に浸して〆る。"
-        ],
-        memo: "皮目を残してそぎ切りにし、酢締め具合を見て引き上げる。",
-        href: "recipes/2023-11.html#r2",
-        svg: `<svg viewBox="0 0 120 80"><ellipse cx="60" cy="42" rx="38" ry="16" fill="#6b7f96"/><path d="M28 42c16 9 48 9 64 0" stroke="#e9eef2" stroke-width="4" fill="none"/><circle cx="84" cy="39" r="3" fill="#222"/></svg>`
-      },
-      {
-        id: "2023-11-r3", month: "2023-11", category: "主菜",
-        title: "里芋・鶏手羽中・しいたけ 煮合わせ", tags: ["里芋", "手羽中", "しいたけ"],
-        ingredients: "鶏手羽中、里芋、干ししいたけ、生姜、紅葉人参、醤油、酒、ざらめ、だし",
-        steps: [
-          "手羽中に醤油を軽くふり、生姜とともにフライパンで焼き色を付ける。",
-          "鍋にだし・酒・ざらめ・醤油と、下茹でした里芋・戻した干ししいたけ・手羽中を入れる。",
-          "落とし蓋をして弱火でゆっくり煮含め、紅葉人参を添える。"
-        ],
-        memo: "冷ます過程で味が染みるので、一度休ませてから温め直す。",
-        href: "recipes/2023-11.html#r3",
-        svg: `<svg viewBox="0 0 120 80"><circle cx="42" cy="46" r="15" fill="#b87a4b"/><circle cx="68" cy="42" r="13" fill="#7c4a2d"/><circle cx="78" cy="54" r="9" fill="#c96a3b"/></svg>`
-      },
-      {
-        id: "2023-11-r4", month: "2023-11", category: "副菜",
-        title: "秋色煮浸し", tags: ["ほうれん草", "春菊", "柚子コショー"],
-        ingredients: "ほうれん草、春菊、しめじ、えのき、だし、みりん、薄口醤油、柚子コショー",
-        steps: [
-          "だし・みりん・薄口醤油で煮浸し地を作り、冷ましておく。",
-          "ほうれん草・春菊は茹でて冷水にとり、絞って切る。しめじ・えのきもさっと茹でる。",
-          "煮浸し地に浸し、器に盛って柚子コショーを添える。"
-        ],
-        memo: "春菊と柚子コショーの香りを飛ばさないよう仕上げに合わせる。",
-        href: "recipes/2023-11.html#r4",
-        svg: `<svg viewBox="0 0 120 80"><path d="M26 54q34-24 68 0" stroke="#3f6b45" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="76" cy="34" r="6" fill="#d9a441"/></svg>`
-      },
-      {
-        id: "2023-11-r5", month: "2023-11", category: "副菜",
-        title: "柿釜", tags: ["柿", "大根", "人参"],
-        ingredients: "柿、大根、人参、甘酢（酢・砂糖・塩）",
-        steps: [
-          "柿は上部を切り落として種と果肉をくり抜き、器にする。",
-          "大根・人参は細切りまたはいちょう切りにして塩もみし、水気を絞る。",
-          "刻んだ柿の実と野菜を甘酢で和え、柿の器に詰める。"
-        ],
-        memo: "熟しすぎない硬めの柿を使うと形が崩れにくい。",
-        href: "recipes/2023-11.html#r5",
-        svg: `<svg viewBox="0 0 120 80"><circle cx="60" cy="44" r="22" fill="#d96b27"/><path d="M60 22l6-9-6 3-6-3z" fill="#3f6b45"/></svg>`
-      },
-      {
-        id: "2023-11-r6", month: "2023-11", category: "副菜",
-        title: "揚げ出し蓮もち", tags: ["れんこん", "白玉粉"],
-        ingredients: "れんこん、白玉粉、砂糖、塩、揚げ油、天つゆ、もみじおろし、万能ねぎ",
-        steps: [
-          "れんこんはすりおろし、白玉粉・砂糖・塩と合わせてよく練る。",
-          "成形して蒸し器で蒸し、粗熱を取ってから170〜180℃の油で揚げる。",
-          "器に盛り、温かい天つゆを張り、もみじおろしと万能ねぎをのせる。"
-        ],
-        memo: "水気をしっかり切った生地を使うと揚げ崩れしにくい。",
-        href: "recipes/2023-11.html#r6",
-        svg: `<svg viewBox="0 0 120 80"><rect x="34" y="28" width="52" height="28" rx="10" fill="#d49b4b"/><circle cx="60" cy="24" r="6" fill="#c96a3b"/></svg>`
-      },
-      {
-        id: "2023-11-r7", month: "2023-11", category: "副菜",
-        title: "おから", tags: ["おから", "牛切り落とし", "あさり"],
-        ingredients: "おから、牛切り落とし、あさり、ボイルほたて、油揚げ、しらたき、えのき、干ししいたけ、ごぼう、わけぎ、昆布、だし・調味料",
-        steps: [
-          "ごぼう・油揚げ・しらたき・干ししいたけ・えのきを下ごしらえする。",
-          "牛切り落とし・あさり・ほたてと具材を炒め、だしと調味料で煮る。",
-          "おからを加えて水分を飛ばしながら炒り煮し、わけぎを混ぜる。"
-        ],
-        memo: "魚介の旨味が出るので、塩分は味見しながら調整する。",
-        href: "recipes/2023-11.html#r7",
-        svg: `<svg viewBox="0 0 120 80"><ellipse cx="60" cy="46" rx="34" ry="18" fill="#e8dfd1"/><circle cx="48" cy="44" r="4" fill="#7c4a2d"/><circle cx="66" cy="49" r="4" fill="#9e3b33"/></svg>`
-      },
-      {
-        id: "2023-11-r8", month: "2023-11", category: "ご飯・汁物",
-        title: "十五穀米のさつま芋ごはん", tags: ["十五穀米", "さつま芋"],
-        ingredients: "米、十五穀米、さつま芋、塩・酒（適量）",
-        steps: [
-          "さつま芋は角切りにして約30分水にさらし、水気を切る。",
-          "洗米した米に十五穀米と規定の水加減を合わせ、調味料を軽く加える。",
-          "さつま芋をのせて炊飯し、崩さないようさっくり混ぜる。"
-        ],
-        memo: "炊き上がりの蒸らし時間をしっかり取るとホクホクに仕上がる。",
-        href: "recipes/2023-11.html#r8",
-        svg: `<svg viewBox="0 0 120 80"><path d="M24 46h72c0 16-15 24-36 24S24 62 24 46z" fill="#7c4a2d"/><circle cx="52" cy="42" r="8" fill="#c85a8a"/><circle cx="68" cy="44" r="7" fill="#c85a8a"/></svg>`
-      },
-      {
-        id: "2023-11-r9", month: "2023-11", category: "菓子",
-        title: "残月", tags: ["卵黄", "砂糖", "こしあん"],
-        ingredients: "卵黄2個、全卵1個、砂糖80g、薄力粉100g、ベーキングパウダー小さじ1/2、水あめ、生姜汁、こしあん",
-        steps: [
-          "こしあんを20gずつ丸めておく。",
-          "卵黄・全卵・砂糖を泡立て、水あめと生姜汁、ふるった粉類を混ぜて生地を作る。",
-          "生地であんを包み、焼き色がつくまで焼いて冷ます。"
-        ],
-        memo: "生姜汁の量でキレが変わるため、生地の甘さとのバランスを見る。",
-        href: "recipes/2023-11.html#r9",
-        svg: `<svg viewBox="0 0 120 80"><circle cx="60" cy="42" r="24" fill="#c79546"/><circle cx="60" cy="42" r="14" fill="#6b3e26"/></svg>`
-      },
-      {
-        id: "2024-03-r1", month: "2024-03", category: "ご飯・汁物",
-        title: "金目鯛の桜蒸しの椀", tags: ["金目鯛", "道明寺粉", "桜の葉"],
-        ingredients: "金目鯛（一口大）、昆布出し（着色する）、同量の道明寺粉、桜の葉の塩漬、塩・酒（少々）",
-        steps: [
-          "桜の葉の塩漬は塩抜きしておく。",
-          "金目鯛は一口大に切り、塩・酒少々に振りかけておく。",
-          "着色した昆布出しと、同量の道明寺粉を合わせて桜蒸しに仕上げる。"
-        ],
-        memo: "骨・アラは昆布と一緒に良い出し汁になります。",
-        href: "recipes/2024-03.html#r1",
-        svg: `<svg viewBox="0 0 120 80"><path d="M22 44h76c0 18-16 28-38 28S22 62 22 44z" fill="#8b3a2b"/><ellipse cx="60" cy="44" rx="34" ry="12" fill="#e8b8b8"/><path d="M36 42q24-18 48 0" fill="#d96b6b" opacity="0.7"/><circle cx="72" cy="40" r="6" fill="#4f6d4a"/></svg>`
-      },
-      {
-        id: "2024-03-r2", month: "2024-03", category: "主菜",
-        title: "鯛の昆布〆", tags: ["天然真鯛", "背節", "昆布〆"],
-        ingredients: "天然真鯛の背節を。",
-        steps: ["手書きノート記載どおり（続きなし）。"],
-        memo: "「背節を。」で終了。",
-        href: "recipes/2024-03.html#r2",
-        svg: `<svg viewBox="0 0 120 80"><ellipse cx="60" cy="42" rx="38" ry="16" fill="#d9a5a0"/><path d="M28 42c16 9 48 9 64 0" stroke="#f7e6e4" stroke-width="4" fill="none"/><rect x="24" y="54" width="72" height="8" rx="4" fill="#3f6b45" opacity="0.8"/></svg>`
-      },
-      {
-        id: "2024-03-r3", month: "2024-03", category: "副菜",
-        title: "胡麻豆腐", tags: ["吉野葛", "ねりゴマ", "牛乳"],
-        ingredients: "吉野葛 1、水 4（の割合）、塩、砂糖（ほんの一つまみ）、ねりゴマ（白）",
-        steps: [
-          "吉野葛・水（1：4の割合）、塩、砂糖ほんの一つまみ、ねりゴマ（白）を合わせて火にかける。",
-          "とろみがついてから15分練り続ける。"
-        ],
-        memo: "硬さ調節で牛乳少々加えてもよい。",
-        href: "recipes/2024-03.html#r3",
-        svg: `<svg viewBox="0 0 120 80"><rect x="34" y="24" width="52" height="36" rx="6" fill="#e8dfd1" stroke="#c9bfa9" stroke-width="2"/><circle cx="60" cy="24" r="5" fill="#d9a441"/></svg>`
-      },
-      {
-        id: "2024-03-r4", month: "2024-03", category: "主菜",
-        title: "鶏丸とかぶの煮合わせ", tags: ["鶏もも挽肉", "白みそ", "かぶ"],
-        ingredients: "鶏もも挽肉、卵、白みそ、かぶ、出し汁、みりん、うす口醤油",
-        steps: [
-          "鶏もも挽肉・卵・白みそを加え、ねばりが出るまで練り上げる。",
-          "かぶは茎を2cmほど残して皮をむき半割りにし、さっと下茹でする。",
-          "予め、出し汁・みりん・うす口の中で茹で上がった鶏丸と共に煮る。"
-        ],
-        memo: "火を通し過ぎると、かぶはすぐに柔らかくなります。余熱で火が入りますので、くれぐれも煮くずれしませんように。",
-        href: "recipes/2024-03.html#r4",
-        svg: `<svg viewBox="0 0 120 80"><circle cx="44" cy="46" r="16" fill="#f5f1e6" stroke="#d9d2c5" stroke-width="2"/><path d="M44 30v-10" stroke="#5b8a4e" stroke-width="4" stroke-linecap="round"/><circle cx="74" cy="44" r="14" fill="#c79546"/></svg>`
-      },
-      {
-        id: "2024-03-r5", month: "2024-03", category: "菓子",
-        title: "とら豆の甘煮", tags: ["とら豆", "きび砂糖"],
-        ingredients: "とら豆、きび砂糖（豆の80〜90%）",
-        steps: [
-          "一晩水に漬け、やわらかく煮る。",
-          "やわらかく煮えたところに、豆の80〜90%のきび砂糖を数回に分けて加える。"
-        ],
-        memo: "手書きノート記載どおり。",
-        href: "recipes/2024-03.html#r5",
-        svg: `<svg viewBox="0 0 120 80"><ellipse cx="44" cy="46" rx="14" ry="10" fill="#d9c3a3"/><ellipse cx="64" cy="36" rx="13" ry="9" fill="#8b5a2b"/><ellipse cx="78" cy="50" rx="14" ry="10" fill="#a67c52"/></svg>`
-      },
-      {
-        id: "2024-03-r6", month: "2024-03", category: "副菜",
-        title: "せりとささ身の柚子コショーあえ", tags: ["ささ身", "せり", "柚子コショー"],
-        ingredients: "ささ身、せり、酒、塩、柚子コショー",
-        steps: [
-          "ささ身は酒・塩を加えた中で茹でる。",
-          "せりは茹でて、3cm位に切り、水気を切る。",
-          "ささ身とせりを柚子コショーで和える。"
-        ],
-        memo: "手書きノート記載どおり。",
-        href: "recipes/2024-03.html#r6",
-        svg: `<svg viewBox="0 0 120 80"><path d="M26 52q34-24 68 0" stroke="#3f6b45" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="44" rx="22" ry="9" fill="#f3e9dc"/><circle cx="78" cy="32" r="5" fill="#d9a441"/></svg>`
-      },
-      {
-        id: "2024-03-r7", month: "2024-03", category: "ご飯・汁物",
-        title: "春のちらし寿司", tags: ["干しいたけ", "穴子", "菜の花"],
-        ingredients: "干しいたけ、かんぴょう、油揚、錦糸卵、穴子、花れんこん、田麩（でんぶ）、菜の花など。",
-        steps: ["手書きノート記載どおり。"],
-        memo: "具材・トッピングメモ。",
-        href: "recipes/2024-03.html#r7",
-        svg: `<svg viewBox="0 0 120 80"><path d="M20 44h80c0 18-17 28-40 28S20 62 20 44z" fill="#2c2824"/><ellipse cx="60" cy="44" rx="36" ry="12" fill="#f7e7a1"/><circle cx="44" cy="42" r="6" fill="#d97b93"/><circle cx="62" cy="46" r="5" fill="#4f6d4a"/><circle cx="76" cy="41" r="6" fill="#8b5a2b"/></svg>`
-      },
-      {
-        id: "2024-03-r8", month: "2024-03", category: "菓子",
-        title: "さくらもち", tags: ["道明寺粉", "ねりあん", "桜の葉"],
-        ingredients: "水 260ml、上白糖 30g、道明寺粉 150g、ねりあん（20gに丸める）、桜の葉の塩漬",
-        steps: [
-          "鍋に水260ml、上白糖30gを入れて煮とかす（うっすら着色する）。",
-          "煮立ったところに道明寺粉150gを加え、混ぜながら1分間、ふつふつと火にかける。",
-          "火を止め、フタをして10分間放置して蒸す。",
-          "ねりあんは20gに丸めておき、桜の葉は塩抜きして用意して包む。"
-        ],
-        memo: "手書きノート記載どおり。",
-        href: "recipes/2024-03.html#r8",
-        svg: `<svg viewBox="0 0 120 80"><ellipse cx="60" cy="44" rx="26" ry="18" fill="#f0b6c2"/><path d="M36 46c14-14 34-14 48 0 0 10-12 18-24 18s-24-8-24-18z" fill="#4f6d4a"/></svg>`
-      },
-      {
-        id: "2024-04-r1", month: "2024-04", category: "副菜",
-        title: "茄子のマリネ", tags: ["焼き茄子", "タイム", "白ワインビネガー"],
-        ingredients: "丸のまま焼き茄子（皮を取り縦半割り）、タイム、白ワインビネガー、塩、コショー、オリーブオイル",
-        steps: [
-          "焼き茄子は皮を取り、縦半割りにする。",
-          "タイム、白ワインビネガー、塩、コショー、オリーブオイルでマリネする。"
-        ],
-        memo: "手書きノート記載どおり。",
-        href: "recipes/2024-04.html#r1",
-        svg: `<svg viewBox="0 0 120 80"><ellipse cx="60" cy="44" rx="34" ry="16" fill="#5e3a6e"/><path d="M32 44c18-10 38-10 56 0" stroke="#e9dff0" stroke-width="3" fill="none"/><circle cx="76" cy="36" r="5" fill="#4f6d4a"/></svg>`
-      },
-      {
-        id: "2024-04-r2", month: "2024-04", category: "副菜",
-        title: "アボカドとタコ", tags: ["アボカド", "タコ", "ホースラディッシュ"],
-        ingredients: "アボカド、タコ、ホースラディッシュ、塩、コショー、レモン汁、オリーブオイル、イタリアンパセリ（刻む）",
-        steps: [
-          "ホースラディッシュ、塩、コショー、レモン汁、オリーブオイル、刻んだイタリアンパセリを合わせる。"
-        ],
-        memo: "手書きノート記載どおり。",
-        href: "recipes/2024-04.html#r2",
-        svg: `<svg viewBox="0 0 120 80"><circle cx="48" cy="44" r="18" fill="#8ea852"/><ellipse cx="74" cy="46" rx="16" ry="11" fill="#c96a5b"/><circle cx="62" cy="32" r="5" fill="#4f6d4a"/></svg>`
-      },
-      {
-        id: "2024-04-r3", month: "2024-04", category: "主菜",
-        title: "ベッカフィコ", tags: ["鰯", "レーズン", "松の実"],
-        ingredients: "鰯（腹開き）、塩、コショー、レーズン、オリーブオイル、にんにく、イタリアンパセリ、松の実、パン粉、マーマレード、Dill",
-        steps: [
-          "鰯は腹開きにし、塩・コショーを振る。レーズンはさっとお湯を通してコーティングオイルを取る。",
-          "オリーブオイルを熱してにんにくみじん切り・イタリアンパセリを炒め、松の実とパン粉を加える。火を止めて刻んだレーズンとマーマレードを加える。",
-          "パン粉を敷いたバットに鰯を皮を下にして押しつけ、レーズンを置いて尾の方へ巻き込む。",
-          "オリーブオイルを塗った天板にのせ、230℃で10〜15分焼く。刻んだDillを添える。"
-        ],
-        memo: "手書きノート記載どおり。",
-        href: "recipes/2024-04.html#r3",
-        svg: `<svg viewBox="0 0 120 80"><path d="M24 46c18-16 54-16 72 0-12 14-60 14-72 0z" fill="#7c8fa6"/><path d="M34 45h52" stroke="#d49b4b" stroke-width="4" stroke-dasharray="6 4"/></svg>`
-      },
-      {
-        id: "2024-04-r4", month: "2024-04", category: "主菜",
-        title: "やりいかの詰めもの オーブン焼き", tags: ["やりいか", "パン粉", "バルサミコ"],
-        ingredients: "やりいか、にんにく、オリーブオイル、パン粉、イタリアンパセリ、ローズマリー、タイム、黒コショー、パルミジャーノ、塩、バルサミコ",
-        steps: [
-          "やりいかは足・ワタ・骨などを抜き取り、水気をしっかり取って足は刻む。",
-          "オリーブオイルでにんにくといかの足をソテーする。",
-          "パン粉・ハーブ・パルミジャーノを混ぜて胴に詰め、口を閉じる。",
-          "表面に塩・コショー・オリーブオイルを塗り、180℃で10分焼く。バルサミコを振りかけてさらに3分焼く。"
-        ],
-        memo: "手書きノート記載どおり。",
-        href: "recipes/2024-04.html#r4",
-        svg: `<svg viewBox="0 0 120 80"><path d="M36 56l24-36 24 36z" fill="#e8dfd1" stroke="#8b3a2b" stroke-width="2"/><path d="M44 58l-8 14M60 58v14M76 58l8 14" stroke="#c96a5b" stroke-width="3" stroke-linecap="round"/></svg>`
-      },
-      {
-        id: "2024-04-r5", month: "2024-04", category: "主菜",
-        title: "ラム骨付リブチョップ オーブン焼き", tags: ["ラム", "ハーブ", "オーブン焼き"],
-        ingredients: "ラム骨付リブチョップ、ハーブいろいろ、塩、コショー、オリーブオイル",
-        steps: [
-          "ハーブ・塩・コショー・オリーブオイルで下味をつける。",
-          "230℃で7分焼いた後、160℃で30分、様子を見ながら焼き上げる。"
-        ],
-        memo: "230℃・7M → 160℃・30M 様子を見ながら焼いてください。",
-        href: "recipes/2024-04.html#r5",
-        svg: `<svg viewBox="0 0 120 80"><ellipse cx="52" cy="46" rx="22" ry="15" fill="#8b3a2b"/><rect x="70" y="39" width="28" height="8" rx="3" fill="#f3efe6" stroke="#c9bfa9"/></svg>`
-      },
-      {
-        id: "2024-04-r6", month: "2024-04", category: "主菜",
-        title: "あさり、しめじ、ほたるいかの黒米オーブン焼", tags: ["あさり", "しめじ", "ほたるいか", "黒米"],
-        ingredients: "あさり、しめじ、ほたるいか、黒米",
-        steps: [
-          "黒米は予め茹でておく。",
-          "あさり・しめじ・ほたるいかと合わせてオーブンで焼き上げる。"
-        ],
-        memo: "黒米は予め、茹でて。",
-        href: "recipes/2024-04.html#r6",
-        svg: `<svg viewBox="0 0 120 80"><rect x="26" y="34" width="68" height="28" rx="6" fill="#4a3b47"/><circle cx="46" cy="46" r="6" fill="#d97b93"/><circle cx="64" cy="44" r="5" fill="#c9bfa9"/><circle cx="78" cy="48" r="5" fill="#9e7b56"/></svg>`
-      },
-      {
-        id: "2024-04-r7", month: "2024-04", category: "菓子",
-        title: "野菜のタルト", tags: ["ズッキーニ", "茄子", "グリュイエール"],
-        ingredients: "薄力粉 250g、バター 160g、さとう 小1、卵 1、ズッキーニ・茄子・トマト各1、バジル、にんにく、玉ねぎ、全卵 7、卵黄 1、生クリーム 80ml、グリュイエール",
-        steps: [
-          "タルト型に生地を敷きつめ、180℃で20分（重石あり）、重石を取って10分、溶き卵を塗って10分焼く。",
-          "ズッキーニと茄子をオリーブオイルでソテーし、別でにんにく・玉ねぎ・トマト・バジルを10分煮る。",
-          "アパレイユを流し、180℃で30分焼く。"
-        ],
-        memo: "手書きノート記載どおり。",
-        href: "recipes/2024-04.html#r7",
-        svg: `<svg viewBox="0 0 120 80"><path d="M24 44h72l-8 22H32z" fill="#d49b4b"/><circle cx="46" cy="42" r="8" fill="#c94a38"/><circle cx="64" cy="40" r="8" fill="#5e3a6e"/><circle cx="78" cy="43" r="7" fill="#4f6d4a"/></svg>`
-      },
-      {
-        id: "2024-04-r8", month: "2024-04", category: "菓子",
-        title: "焼きプリン", tags: ["全卵", "卵黄", "きび砂糖"],
-        ingredients: "全卵 7、卵黄 6、きび砂糖 140g、牛乳 1000ml（一部 生クリーム）",
-        steps: [
-          "材料を合わせて型に流す。",
-          "湯せんで150℃・70分焼き上げる。"
-        ],
-        memo: "手書きノート記載どおり。",
-        href: "recipes/2024-04.html#r8",
-        svg: `<svg viewBox="0 0 120 80"><path d="M36 58h48l-6-28H42z" fill="#f2d388"/><ellipse cx="60" cy="30" rx="18" ry="5" fill="#7c3f1d"/></svg>`
-      }
+      // 2023-11 (9品)
+      { id: "2023-11-r1", month: "2023-11", cat: "ご飯・汁物", art: "bowl", title: "そば雑炊", tags: ["そば米", "鶏もも肉", "大根"], ing: "そば米、大根、人参、里芋、鶏もも肉、しめじ、えのき、せり、だし汁、醤油・塩・酒（適量）", steps: ["そば米は水洗いし、ざるに上げて水気を切る。野菜・鶏もも肉は食べやすい大きさに切る。", "鍋にだし汁を温め、下ごしらえした具材とそば米を加えて火が通るまで煮る。", "調味料で味を調え、仕上げにせりを散らして火を止める。"], memo: "煮込みすぎると粘りが出るので、仕上げのタイミングを調整する。", href: "recipes/2023-11.html#r1" },
+      { id: "2023-11-r2", month: "2023-11", cat: "主菜", art: "fish", title: "〆鯖", tags: ["鯖", "米酢", "利尻昆布"], ing: "真鯖、塩、米酢、砂糖、利尻昆布", steps: ["鯖に塩を振って1〜2時間おき、余分な水分を出す。", "水洗いしてキッチンペーパーで水気を丁寧に拭き取る。", "米酢・砂糖を合わせた調味液と利尻昆布に浸して〆る。"], memo: "皮目を残してそぎ切りにし、酢締め具合を見て引き上げる。", href: "recipes/2023-11.html#r2" },
+      { id: "2023-11-r3", month: "2023-11", cat: "主菜", art: "simmer", title: "里芋・鶏手羽中・しいたけ 煮合わせ", tags: ["里芋", "手羽中", "しいたけ"], ing: "鶏手羽中、里芋、干ししいたけ、生姜、紅葉人参、醤油、酒、ざらめ、だし", steps: ["手羽中に醤油を軽くふり、生姜とともにフライパンで焼き色を付ける。", "鍋にだし・酒・ざらめ・醤油と、下茹でした里芋・戻した干ししいたけ・手羽中を入れる。", "落とし蓋をして弱火でゆっくり煮含め、紅葉人参を添える。"], memo: "冷ます過程で味が染みるので、一度休ませてから温め直す。", href: "recipes/2023-11.html#r3" },
+      { id: "2023-11-r4", month: "2023-11", cat: "副菜", art: "greens", title: "秋色煮浸し", tags: ["ほうれん草", "春菊", "柚子コショー"], ing: "ほうれん草、春菊、しめじ、えのき、だし、みりん、薄口醤油、柚子コショー", steps: ["だし・みりん・薄口醤油で煮浸し地を作り、冷ましておく。", "ほうれん草・春菊は茹でて冷水にとり、絞って切る。しめじ・えのきもさっと茹でる。", "煮浸し地に浸し、器に盛って柚子コショーを添える。"], memo: "春菊と柚子コショーの香りを飛ばさないよう仕上げに合わせる。", href: "recipes/2023-11.html#r4" },
+      { id: "2023-11-r5", month: "2023-11", cat: "副菜", art: "persimmon", title: "柿釜", tags: ["柿", "大根", "人参"], ing: "柿、大根、人参、甘酢（酢・砂糖・塩）", steps: ["柿は上部を切り落として種と果肉をくり抜き、器にする。", "大根・人参は細切りまたはいちょう切りにして塩もみし、水気を絞る。", "刻んだ柿の実と野菜を甘酢で和え、柿の器に詰める。"], memo: "熟しすぎない硬めの柿を使うと形が崩れにくい。", href: "recipes/2023-11.html#r5" },
+      { id: "2023-11-r6", month: "2023-11", cat: "副菜", art: "fried", title: "揚げ出し蓮もち", tags: ["れんこん", "白玉粉"], ing: "れんこん、白玉粉、砂糖、塩、揚げ油、天つゆ、もみじおろし、万能ねぎ", steps: ["れんこんはすりおろし、白玉粉・砂糖・塩と合わせてよく練る。", "成形して蒸し器で蒸し、粗熱を取ってから170〜180℃の油で揚げる。", "器に盛り、温かい天つゆを張り、もみじおろしと万能ねぎをのせる。"], memo: "水気をしっかり切った生地を使うと揚げ崩れしにくい。", href: "recipes/2023-11.html#r6" },
+      { id: "2023-11-r7", month: "2023-11", cat: "副菜", art: "greens", title: "おから", tags: ["おから", "牛切り落とし", "あさり"], ing: "おから、牛切り落とし、あさり、ボイルほたて、油揚げ、しらたき、えのき、干ししいたけ、ごぼう、わけぎ、昆布、だし・調味料", steps: ["ごぼう・油揚げ・しらたき・干ししいたけ・えのきを下ごしらえする。", "牛切り落とし・あさり・ほたてと具材を炒め、だしと調味料で煮る。", "おからを加えて水分を飛ばしながら炒り煮し、わけぎを混ぜる。"], memo: "魚介の旨味が出るので、塩分は味見しながら調整する。", href: "recipes/2023-11.html#r7" },
+      { id: "2023-11-r8", month: "2023-11", cat: "ご飯・汁物", art: "bowl", title: "十五穀米のさつま芋ごはん", tags: ["十五穀米", "さつま芋"], ing: "米、十五穀米、さつま芋、塩・酒（適量）", steps: ["さつま芋は角切りにして約30分水にさらし、水気を切る。", "洗米した米に十五穀米と規定の水加減を合わせ、調味料を軽く加える。", "さつま芋をのせて炊飯し、崩さないようさっくり混ぜる。"], memo: "炊き上がりの蒸らし時間をしっかり取るとホクホクに仕上がる。", href: "recipes/2023-11.html#r8" },
+      { id: "2023-11-r9", month: "2023-11", cat: "菓子", art: "sweet", title: "残月", tags: ["卵黄", "砂糖", "こしあん"], ing: "卵黄2個、全卵1個、砂糖80g、薄力粉100g、ベーキングパウダー小さじ1/2、水あめ、生姜汁、こしあん", steps: ["こしあんを20gずつ丸めておく。", "卵黄・全卵・砂糖を泡立て、水あめと生姜汁、ふるった粉類を混ぜて生地を作る。", "生地であんを包み、焼き色がつくまで焼いて冷ます。"], memo: "生姜汁の量でキレが変わるため、生地の甘さとのバランスを見る。", href: "recipes/2023-11.html#r9" },
+
+      // 2024-03 (8品)
+      { id: "2024-03-r1", month: "2024-03", cat: "ご飯・汁物", art: "bowl", title: "金目鯛の桜蒸しの椀", tags: ["金目鯛", "道明寺粉", "桜の葉"], ing: "金目鯛（一口大）、昆布出し（着色する）、同量の道明寺粉、桜の葉の塩漬、塩・酒（少々）", steps: ["桜の葉の塩漬は塩抜きしておく。", "金目鯛は一口大に切り、塩・酒少々に振りかけておく。", "着色した昆布出しと、同量の道明寺粉を合わせて桜蒸しに仕上げる。"], memo: "骨・アラは昆布と一緒に良い出し汁になります。", href: "recipes/2024-03.html#r1" },
+      { id: "2024-03-r2", month: "2024-03", cat: "主菜", art: "fish", title: "鯛の昆布〆", tags: ["天然真鯛", "背節", "昆布〆"], ing: "天然真鯛の背節を。", steps: ["手書きノート記載どおり（続きなし）。"], memo: "「背節を。」で終了。", href: "recipes/2024-03.html#r2" },
+      { id: "2024-03-r3", month: "2024-03", cat: "副菜", art: "greens", title: "胡麻豆腐", tags: ["吉野葛", "ねりゴマ", "牛乳"], ing: "吉野葛 1、水 4（の割合）、塩、砂糖（ほんの一つまみ）、ねりゴマ（白）", steps: ["吉野葛・水（1：4の割合）、塩、砂糖ほんの一つまみ、ねりゴマ（白）を合わせて火にかける。", "とろみがついてから15分練り続ける。"], memo: "硬さ調節で牛乳少々加えてもよい。", href: "recipes/2024-03.html#r3" },
+      { id: "2024-03-r4", month: "2024-03", cat: "主菜", art: "simmer", title: "鶏丸とかぶの煮合わせ", tags: ["鶏もも挽肉", "白みそ", "かぶ"], ing: "鶏もも挽肉、卵、白みそ、かぶ、出し汁、みりん、うす口醤油", steps: ["鶏もも挽肉・卵・白みそを加え、ねばりが出るまで練り上げる。", "かぶは茎を2cmほど残して皮をむき半割りにし、さっと下茹でする。", "予め、出し汁・みりん・うす口の中で茹で上がった鶏丸と共に煮る。"], memo: "火を通し過ぎると、かぶはすぐに柔らかくなります。余熱で火が入りますので、くれぐれも煮くずれしませんように。", href: "recipes/2024-03.html#r4" },
+      { id: "2024-03-r5", month: "2024-03", cat: "菓子", art: "sweet", title: "とら豆の甘煮", tags: ["とら豆", "きび砂糖"], ing: "とら豆、きび砂糖（豆の80〜90%）", steps: ["一晩水に漬け、やわらかく煮る。", "やわらかく煮えたところに、豆の80〜90%のきび砂糖を数回に分けて加える。"], memo: "手書きノート記載どおり。", href: "recipes/2024-03.html#r5" },
+      { id: "2024-03-r6", month: "2024-03", cat: "副菜", art: "greens", title: "せりとささ身の柚子コショーあえ", tags: ["ささ身", "せり", "柚子コショー"], ing: "ささ身、せり、酒、塩、柚子コショー", steps: ["ささ身は酒・塩を加えた中で茹でる。", "せりは茹でて、3cm位に切り、水気を切る。", "ささ身とせりを柚子コショーで和える。"], memo: "手書きノート記載どおり。", href: "recipes/2024-03.html#r6" },
+      { id: "2024-03-r7", month: "2024-03", cat: "ご飯・汁物", art: "bowl", title: "春のちらし寿司", tags: ["干しいたけ", "穴子", "菜の花"], ing: "干しいたけ、かんぴょう、油揚、錦糸卵、穴子、花れんこん、田麩（でんぶ）、菜の花など。", steps: ["手書きノート記載どおり。"], memo: "具材・トッピングメモ。", href: "recipes/2024-03.html#r7" },
+      { id: "2024-03-r8", month: "2024-03", cat: "菓子", art: "sweet", title: "さくらもち", tags: ["道明寺粉", "ねりあん", "桜の葉"], ing: "水 260ml、上白糖 30g、道明寺粉 150g、ねりあん（20gに丸める）、桜の葉の塩漬", steps: ["鍋に水260ml、上白糖30gを入れて煮とかす（うっすら着色する）。", "煮立ったところに道明寺粉150gを加え、混ぜながら1分間、ふつふつと火にかける。", "火を止め、フタをして10分間放置して蒸す。", "ねりあんは20gに丸めておき、桜の葉は塩抜きして用意して包む。"], memo: "手書きノート記載どおり。", href: "recipes/2024-03.html#r8" },
+
+      // 2024-04 (8品)
+      { id: "2024-04-r1", month: "2024-04", cat: "副菜", art: "greens", title: "茄子のマリネ", tags: ["焼き茄子", "タイム", "白ワインビネガー"], ing: "丸のまま焼き茄子（皮を取り縦半割り）、タイム、白ワインビネガー、塩、コショー、オリーブオイル", steps: ["焼き茄子は皮を取り、縦半割りにする。", "タイム、白ワインビネガー、塩、コショー、オリーブオイルでマリネする。"], memo: "手書きノート記載どおり。", href: "recipes/2024-04.html#r1" },
+      { id: "2024-04-r2", month: "2024-04", cat: "副菜", art: "greens", title: "アボカドとタコ", tags: ["アボカド", "タコ", "ホースラディッシュ"], ing: "アボカド、タコ、ホースラディッシュ、塩、コショー、レモン汁、オリーブオイル、イタリアンパセリ（刻む）", steps: ["ホースラディッシュ、塩、コショー、レモン汁、オリーブオイル、刻んだイタリアンパセリを合わせる。"], memo: "手書きノート記載どおり。", href: "recipes/2024-04.html#r2" },
+      { id: "2024-04-r3", month: "2024-04", cat: "主菜", art: "fish", title: "ベッカフィコ", tags: ["鰯", "レーズン", "松の実"], ing: "鰯（腹開き）、塩、コショー、レーズン、オリーブオイル、にんにく、イタリアンパセリ、松の実、パン粉、マーマレード、Dill", steps: ["鰯は腹開きにし、塩・コショーを振る。レーズンはさっとお湯を通してコーティングオイルを取る。", "オリーブオイルを熱してにんにくみじん切り・イタリアンパセリを炒め、松の実とパン粉を加える。火を止めて刻んだレーズンとマーマレードを加える。", "パン粉を敷いたバットに鰯を皮を下にして押しつけ、レーズンを置いて尾の方へ巻き込む。", "オリーブオイルを塗った天板にのせ、230℃で10〜15分焼く。刻んだDillを添える。"], memo: "手書きノート記載どおり。", href: "recipes/2024-04.html#r3" },
+      { id: "2024-04-r4", month: "2024-04", cat: "主菜", art: "oven", title: "やりいかの詰めもの オーブン焼き", tags: ["やりいか", "パン粉", "バルサミコ"], ing: "やりいか、にんにく、オリーブオイル、パン粉、イタリアンパセリ、ローズマリー、タイム、黒コショー、パルミジャーノ、塩、バルサミコ", steps: ["やりいかは足・ワタ・骨などを抜き取り、水気をしっかり取って足は刻む。", "オリーブオイルでにんにくといかの足をソテーする。", "パン粉・ハーブ・パルミジャーノを混ぜて胴に詰め、口を閉じる。", "表面に塩・コショー・オリーブオイルを塗り、180℃で10分焼く。バルサミコを振りかけてさらに3分焼く。"], memo: "手書きノート記載どおり。", href: "recipes/2024-04.html#r4" },
+      { id: "2024-04-r5", month: "2024-04", cat: "主菜", art: "oven", title: "ラム骨付リブチョップ オーブン焼き", tags: ["ラム", "ハーブ", "オーブン焼き"], ing: "ラム骨付リブチョップ、ハーブいろいろ、塩、コショー、オリーブオイル", steps: ["ハーブ・塩・コショー・オリーブオイルで下味をつける。", "230℃で7分焼いた後、160℃で30分、様子を見ながら焼き上げる。"], memo: "230℃・7M → 160℃・30M 様子を見ながら焼いてください。", href: "recipes/2024-04.html#r5" },
+      { id: "2024-04-r6", month: "2024-04", cat: "主菜", art: "oven", title: "あさり、しめじ、ほたるいかの黒米オーブン焼", tags: ["あさり", "しめじ", "ほたるいか", "黒米"], ing: "あさり、しめじ、ほたるいか、黒米", steps: ["黒米は予め茹でておく。", "あさり・しめじ・ほたるいかと合わせてオーブンで焼き上げる。"], memo: "黒米は予め、茹でて。", href: "recipes/2024-04.html#r6" },
+      { id: "2024-04-r7", month: "2024-04", cat: "菓子", art: "sweet", title: "野菜のタルト", tags: ["ズッキーニ", "茄子", "グリュイエール"], ing: "薄力粉 250g、バター 160g、さとう 小1、卵 1、ズッキーニ・茄子・トマト各1、バジル、にんにく、玉ねぎ、全卵 7、卵黄 1、生クリーム 80ml、グリュイエール", steps: ["タルト型に生地を敷きつめ、180℃で20分（重石あり）、重石を取って10分、溶き卵を塗って10分焼く。", "ズッキーニと茄子をオリーブオイルでソテーし、別でにんにく・玉ねぎ・トマト・バジルを10分煮る。", "アパレイユを流し、180℃で30分焼く。"], memo: "手書きノート記載どおり。", href: "recipes/2024-04.html#r7" },
+      { id: "2024-04-r8", month: "2024-04", cat: "菓子", art: "sweet", title: "焼きプリン", tags: ["全卵", "卵黄", "きび砂糖"], ing: "全卵 7、卵黄 6、きび砂糖 140g、牛乳 1000ml（一部 生クリーム）", steps: ["材料を合わせて型に流す。", "湯せんで150℃・70分焼き上げる。"], memo: "手書きノート記載どおり。", href: "recipes/2024-04.html#r8" },
+
+      // 2024-05 (8品)
+      { id: "2024-05-r1", month: "2024-05", cat: "ご飯・汁物", art: "bowl", title: "花まんじゅうのお椀", tags: ["道明寺粉", "昆布出し", "食紅"], ing: "道明寺粉 10、昆布出し 10、食紅、中の具（鶏挽・干しいたけ・ゆりね・むきえび・ぎんなんなど）、出し汁・うす口・みりん、水溶き片栗粉、あやめうどなど", steps: ["ほんの少々の食紅で色付けした熱い出し汁の中に道明寺粉をさらさらと加え、一煮してラップ・放置する。", "中の具を出し汁・うす口・みりんで煮て、水溶き片栗粉でまとめる。", "すっかり冷めたら、道明寺でゴルフボール状にくるみ、アルミカップにのせて強火で10分間蒸す。", "あやめうどなどをのせる。"], memo: "手書きノート記載どおり。", href: "recipes/2024-05.html#r1" },
+      { id: "2024-05-r2", month: "2024-05", cat: "主菜", art: "fish", title: "お刺身", tags: ["鯵", "〆鯵", "酢"], ing: "鯵、酢", steps: ["さっとお酢で〆鯵にする。"], memo: "手書きノート記載どおり。", href: "recipes/2024-05.html#r2" },
+      { id: "2024-05-r3", month: "2024-05", cat: "主菜", art: "simmer", title: "豚しゃぶしゃぶ 玉ねぎソース", tags: ["豚肩ロース", "新玉ねぎ", "黒酢"], ing: "豚肩ロース（しゃぶしゃぶ用）、酒、塩、玉ねぎソース（新玉ねぎスライス・にんにくみじん切り・醤油・酢／黒酢・白ゴマ・砂糖・太白ゴマ油・豆板醤）", steps: ["75℃〜80℃のお湯に少量の酒と塩を加え、豚肩ロースをさっと通す。", "ペーパータオルにのせて水気を切る。", "玉ねぎソースを合わせて添える。"], memo: "手書きノート記載どおり。", href: "recipes/2024-05.html#r3" },
+      { id: "2024-05-r4", month: "2024-05", cat: "副菜", art: "greens", title: "茄子と空豆の白あえ", tags: ["茄子", "空豆", "もめん豆腐"], ing: "茄子、空豆、白あえ衣（もめん豆腐・ねりゴマ・砂糖・うす口）", steps: ["茄子は縦半割りにして、強火で5・6分蒸す。", "水切りしたもめん豆腐・ねりゴマ・砂糖・うす口を合わせた白あえ衣で和える。"], memo: "手書きノート記載どおり。", href: "recipes/2024-05.html#r4" },
+      { id: "2024-05-r5", month: "2024-05", cat: "副菜", art: "greens", title: "初夏サラダ", tags: ["れんこん", "竹の子", "もろみ味噌"], ing: "れんこん、かぶ、キューリ、竹の子、赤玉ねぎ、ラディシュ、ドレッシング（もろみ味噌・リンゴ酢・うす口・太白ゴマ油）", steps: ["野菜を下ごしらえする。", "もろみ味噌・リンゴ酢・うす口・太白ゴマ油を合わせて和える。"], memo: "手書きノート記載どおり。", href: "recipes/2024-05.html#r5" },
+      { id: "2024-05-r6", month: "2024-05", cat: "菓子", art: "sweet", title: "金時豆の甘煮", tags: ["金時豆", "砂糖"], ing: "金時豆、砂糖（豆の分量の80%ほど）", steps: ["水洗いし、たっぷりの水に数時間浸す。", "強火にかけてアクを取り、やわらかく煮えたら一旦火を止めて20分ほど蒸らす。", "余分な水分を捨て、砂糖を3回ほどに分けて加え煮上げる。"], memo: "お好みですが、砂糖は豆の分量の80%ほど。", href: "recipes/2024-05.html#r6" },
+      { id: "2024-05-r7", month: "2024-05", cat: "ご飯・汁物", art: "bowl", title: "笹巻き寿司", tags: ["笹", "すし酢", "納豆昆布"], ing: "米（目安1カップ）、すし酢、納豆昆布（一つまみ）、鯛など、笹", steps: ["目安として1カップのお米を炊き、すし酢を加えて10個に握る。", "納豆昆布を一つまみのせ、鯛などをのせて笹で巻く。"], memo: "手書きノート記載どおり。", href: "recipes/2024-05.html#r7" },
+      { id: "2024-05-r8", month: "2024-05", cat: "菓子", art: "sweet", title: "豆かん", tags: ["天草", "赤えんどう", "黒みつ"], ing: "天草、赤えんどう、黒みつ", steps: ["天草を煮て冷やし固める。", "赤えんどうを合わせ、黒みつをかける。"], memo: "寒天を煮て作ったものとは一味ちがいます。", href: "recipes/2024-05.html#r8" },
+
+      // 2024-06 (7品)
+      { id: "2024-06-r1", month: "2024-06", cat: "副菜", art: "greens", title: "蒸し茄子の四川風", tags: ["茄子", "鶏もも肉", "甜面醤"], ing: "茄子、ゴマ油、塩コショー、鶏もも肉、ネギ、生姜、白髪ネギ、赤ピーマン、たれ（甜面醤・しょうゆ・おろしにんにく・黒酢・ゴマ油・ラー油）", steps: ["茄子はヘタをとり、皮をむき、拍子木に切り、強火で6・7分蒸す。バットに広げ、冷ましながらゴマ油・塩コショーを振る。", "鶏もも肉はネギ・生姜と共に茹でて、冷まし、細切りにする。", "白髪ネギ・赤ピーマンを細切りにし、氷水に放してパリッとさせる。", "甜面醤・しょうゆ・おろしにんにく・黒酢・ゴマ油・ラー油を合わせた たれをかける。"], memo: "手書きノート記載どおり。", href: "recipes/2024-06.html#r1" },
+      { id: "2024-06-r2", month: "2024-06", cat: "副菜", art: "greens", title: "辣白菜（ラーパーツァイ）", tags: ["白菜", "花椒", "甘酢"], ing: "白菜、生姜、人参、唐辛子、花椒、甘酢、熱したゴマ油", steps: ["白菜・生姜・人参を甘酢で整え、唐辛子・花椒・熱したゴマ油を合わせる。"], memo: "手書きノート記載どおり。", href: "recipes/2024-06.html#r2" },
+      { id: "2024-06-r3", month: "2024-06", cat: "主菜", art: "fried", title: "春巻", tags: ["唐モロコシ", "カレー味"], ing: "出盛りの唐モロコシ、カレー粉など", steps: ["出盛りの唐モロコシを蒸して、粒をはずす。", "カレー味などで仕上げる。"], memo: "手書きノート記載どおり。", href: "recipes/2024-06.html#r3" },
+      { id: "2024-06-r4", month: "2024-06", cat: "主菜", art: "simmer", title: "黒酢の酢豚", tags: ["豚ヒレ肉", "黒酢", "酢漬けらっきょう"], ing: "豚ヒレ肉、塩コショー、酒、卵、片栗粉、玉ねぎ、太白ゴマ油、さとう 大6、黒酢 大6、しょうゆ 大3、スープ 1/2 cup、水溶き片栗粉、酢漬けらっきょう", steps: ["豚ヒレ肉は一口大に切り、塩コショー・酒・卵・片栗粉で下味をつけ、中温でからりと揚げる。", "玉ねぎは大きめのくし形に切り、油通しする。", "フライパンに太白ゴマ油とさとう大6を弱火で加熱し、うっすら色付いたら火を止め、黒酢大6・しょうゆ大3を加える。", "スープ1/2 cupを加えて再び加熱し、カラメルが溶けたら水溶き片栗粉を加える。", "豚ヒレ肉・玉ねぎ・酢漬けらっきょうを合わせる。"], memo: "手書きノート記載どおり。", href: "recipes/2024-06.html#r4" },
+      { id: "2024-06-r5", month: "2024-06", cat: "主菜", art: "simmer", title: "棒々鶏", tags: ["鶏胸肉", "ねりゴマ", "豆板醤"], ing: "鶏胸肉、水、青ねぎ、生姜、たれ（ねりゴマ、しょうゆ、さとう、豆板醤、生姜すりおろし など）", steps: ["水・青ねぎ・生姜が沸とうした中に鶏胸肉を入れ、再沸とう後3分加熱し、火を止めて30分放置する。", "ねりゴマ、しょうゆ、さとう、豆板醤、生姜すりおろし などのたれを合わせる。"], memo: "手書きノート記載どおり。", href: "recipes/2024-06.html#r5" },
+      { id: "2024-06-r6", month: "2024-06", cat: "ご飯・汁物", art: "bowl", title: "一口おこわ", tags: ["豚バラ", "干し海老", "もち米"], ing: "豚バラスライス 500g、干しいたけ 5枚（戻す）、干し海老（戻して刻む）、青ねぎ 1本（みじん切り）、さとう 大4、しょうゆ 大4〜5、干し椎茸戻し汁、コショー、もち米", steps: ["豚バラスライスは細切りにし、戻した干しいたけ・干し海老は刻み、青ねぎはみじん切りにする。", "全て炒め、さとう大4・しょうゆ大4〜5・干し椎茸戻し汁・コショーを加えて煮汁がなくなるまで煮る。", "炊き上がったもち米にのせ、青ねぎをのせる。"], memo: "手書きノート記載どおり。", href: "recipes/2024-06.html#r6" },
+      { id: "2024-06-r7", month: "2024-06", cat: "菓子", art: "sweet", title: "タピオカ・ココナッツミルク", tags: ["タピオカ", "大納言", "バナナ"], ing: "タピオカ、ココナッツミルク、大納言 又は バナナ", steps: ["大納言 又は バナナを添えて仕上げる。"], memo: "手書きノート記載どおり。", href: "recipes/2024-06.html#r7" },
+
+      // 2024-07 (8品)
+      { id: "2024-07-r1", month: "2024-07", cat: "ご飯・汁物", art: "bowl", title: "西瓜のスープ", tags: ["すいか", "冷製"], ing: "すいか", steps: ["ていねいに種を取り除き、一口大に切ったすいかをミキサーにかける。", "冷たくしてどうぞ。"], memo: "手書きノート記載どおり。", href: "recipes/2024-07.html#r1" },
+      { id: "2024-07-r2", month: "2024-07", cat: "副菜", art: "greens", title: "ビーツと玉ねぎのマリネ", tags: ["ビーツ", "玉ねぎ", "ワインビネガー"], ing: "ビーツ、玉ねぎ、塩、コショー、ワインビネガー、オリーブオイル", steps: ["塩・コショー・ワインビネガー・オリーブオイルでマリネする。"], memo: "手書きノート記載どおり。", href: "recipes/2024-07.html#r2" },
+      { id: "2024-07-r3", month: "2024-07", cat: "副菜", art: "persimmon", title: "南瓜のマリネ", tags: ["南瓜", "タイム", "レーズン"], ing: "南瓜、塩、コショー、ワインビネガー（バルサミコ酢でも）、タイム、レーズン", steps: ["素揚げして、塩・コショー・ワインビネガー（バルサミコ酢でも）、タイム、レーズンを合わせる。"], memo: "手書きノート記載どおり。", href: "recipes/2024-07.html#r3" },
+      { id: "2024-07-r4", month: "2024-07", cat: "副菜", art: "greens", title: "ラタトゥユ", tags: ["ズッキーニ", "茄子", "パプリカ"], ing: "完熟のトマトで作ったトマトソース、ズッキーニ、茄子、塩、コショー、オリーブオイル、パプリカ、ピーマン、セロリ、玉ねぎ", steps: ["ズッキーニ、茄子は大きめに切り、バットに並べ、塩・コショーして水分が出るまで放置する。", "水分をペーパータオルでふき取り、オリーブオイルで揚げる。", "パプリカ、ピーマンは230℃のオーブンで20〜25分焼き、皮をむいて種を取り一口大にする。", "セロリ、玉ねぎは2cm角切りにして素揚げし、トマトソースと合わせる。"], memo: "手書きノート記載どおり。", href: "recipes/2024-07.html#r4" },
+      { id: "2024-07-r5", month: "2024-07", cat: "菓子", art: "sweet", title: "ポルチーニとゴルゴンゾーラのタルト", tags: ["ポルチーニ", "ゴルゴンゾーラ", "タルト"], ing: "薄力粉 220g、バター 200g、砂糖、塩、卵 1、ポルチーニ、イタリアンパセリ、にんにく、ゴルゴンゾーラ、パルミジャーノ、卵 1、生クリーム 100ml、カイエンペッパー", steps: ["タルト型に生地を敷き、180℃で20分（重石あり）、重石をはずして10分、とき卵をぬって10分焼く。", "バター・オリーブオイルを熱し、イタリアンパセリ・にんにくみじん・ポルチーニ・戻し汁を加えて煮詰める。", "ゴルゴンゾーラ・パルミジャーノ・卵1・生クリーム100ml・カイエンペッパー・塩コショーを加える。", "焼き上がったタルト台に流し、200℃で15〜18分焼く。"], memo: "手書きノート記載どおり。", href: "recipes/2024-07.html#r5" },
+      { id: "2024-07-r6", month: "2024-07", cat: "主菜", art: "fish", photo: "photos/2024-07-r6.jpg", title: "鮎のコンフィ 又は 太刀魚のオーブン焼き", tags: ["鮎", "太刀魚"], ing: "鮎（コンフィ用）又は 太刀魚（オーブン焼き用）", steps: ["手書きノート記載どおり。"], memo: "コンフィ又はオーブン焼き。", href: "recipes/2024-07.html#r6" },
+      { id: "2024-07-r7", month: "2024-07", cat: "ご飯・汁物", art: "bowl", title: "パエリア（4〜5人分）", tags: ["パエリア", "はまぐり", "サフラン"], ing: "米 200g、はまぐり8コ、ムール貝8コ、いか2はい、海老10〜12、鶏モモ200g、豚肩ロース200g、玉ねぎ1コ、にんにく1片、トマトペースト大1、ブイヨン、サフラン、卵、赤・黄ピーマン", steps: ["パエリア鍋にオリーブオイル大3を熱し、えび・いかをさっとソテーして塩・コショーし取り出す。", "2cm角切りにして塩コショーした鶏肉・豚肉を、先の鍋にオリーブオイル大2を加えてソテーする。", "玉ねぎ・にんにく粗みじん、米（洗わず）を加え、トマトペースト・ブイヨン1/2を加えてさっと混ぜる。", "サフランを漬けたブイヨン150ccを加え、煮立ったら先のえび・いか、はまぐり、卵、赤・黄ピーマンを散らす。", "アルミホイルでフタをして15分程中火にかけ、180℃のオーブンで水分を飛ばす。"], memo: "4〜5人分。", href: "recipes/2024-07.html#r7" },
+      { id: "2024-07-r8", month: "2024-07", cat: "菓子", art: "sweet", title: "コーヒーゼリー", tags: ["コーヒー", "ゼラチン", "きび砂糖"], ing: "深煎りのコーヒー（イタリアンローストなど）450ml〜500ml（淹れたもの）、ゼラチン 5g、きび砂糖 30〜40g、飾り用にホイップクリーム", steps: ["淹れた深煎りコーヒーにきび砂糖とゼラチンを溶かし、冷やし固める。", "仕上げにホイップクリームを飾る。"], memo: "飾り用にホイップクリーム。", href: "recipes/2024-07.html#r8" }
     ];
+
+    function renderArt(r) {
+      if (r.photo) {
+        return `<img src="${r.photo}" alt="${r.title}" loading="lazy">`;
+      }
+      const arts = {
+        bowl: '<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f3efe6"/><path d="M22 44h76c0 18-16 28-38 28S22 62 22 44z" fill="#8b3a2b"/><ellipse cx="60" cy="43" rx="34" ry="10" fill="#e8dfd1"/><circle cx="52" cy="42" r="5" fill="#4f6d4a"/><circle cx="70" cy="44" r="4" fill="#c96a3b"/></svg>',
+        fish: '<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f3efe6"/><ellipse cx="60" cy="42" rx="38" ry="16" fill="#6b7f96"/><path d="M28 42c16 9 48 9 64 0" stroke="#e9eef2" stroke-width="4" fill="none"/><circle cx="84" cy="39" r="3" fill="#222"/></svg>',
+        simmer: '<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f3efe6"/><circle cx="42" cy="46" r="15" fill="#b87a4b"/><circle cx="68" cy="42" r="13" fill="#7c4a2d"/><circle cx="78" cy="54" r="9" fill="#c96a3b"/></svg>',
+        greens: '<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f3efe6"/><path d="M26 54q34-24 68 0" stroke="#3f6b45" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="76" cy="34" r="6" fill="#d9a441"/></svg>',
+        persimmon: '<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f3efe6"/><circle cx="60" cy="44" r="22" fill="#d96b27"/><path d="M60 22l6-9-6 3-6-3z" fill="#3f6b45"/></svg>',
+        fried: '<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f3efe6"/><rect x="30" y="28" width="60" height="28" rx="10" fill="#d49b4b"/><circle cx="60" cy="24" r="6" fill="#c96a3b"/></svg>',
+        oven: '<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f3efe6"/><ellipse cx="56" cy="45" rx="28" ry="16" fill="#8b3a2b"/><rect x="68" y="38" width="26" height="8" rx="3" fill="#fffdf9" stroke="#c9bfa9"/></svg>',
+        sweet: '<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f3efe6"/><circle cx="60" cy="42" r="22" fill="#c79546"/><circle cx="60" cy="42" r="12" fill="#6b3e26"/></svg>'
+      };
+      return arts[r.art] || arts.bowl;
+    }
 
     const categories = ["すべて", "主菜", "副菜", "ご飯・汁物", "菓子"];
     let activeCat = "すべて";
@@ -535,11 +274,11 @@
         ? `<h3>手順</h3><ol>${r.steps.map(s => `<li>${s}</li>`).join("")}</ol>`
         : "";
       detailContent.innerHTML = `
-        <div class="thumb" style="height:150px;border-radius:8px;margin-bottom:12px;">${r.svg}</div>
-        <div class="meta"><span>${r.month}</span><span>${r.category}</span></div>
-        <h2 style="margin:0 0 8px;font-family:'Hiragino Mincho ProN',serif;color:var(--accent);">${r.title}</h2>
+        <div class="thumb" style="height:150px;border-radius:8px;margin-bottom:12px;">${renderArt(r)}</div>
+        <div class="meta"><span>${r.month}</span><span>${r.cat}</span></div>
+        <h2 style="margin:4px 0 8px;font-family:'Hiragino Mincho ProN',serif;color:var(--accent);">${r.title}</h2>
         <h3>材料</h3>
-        <p style="font-size:13px;margin:0 0 6px;">${r.ingredients}</p>
+        <p style="font-size:13px;margin:0 0 6px;">${r.ing}</p>
         ${stepsHtml}
         <div class="memo">メモ：${r.memo}</div>
         <div class="modal-actions">
@@ -553,8 +292,8 @@
     function render() {
       const k = q.value.trim().toLowerCase();
       const filtered = RECIPES_DATA.filter(r => {
-        const matchCat = activeCat === "すべて" || r.category === activeCat;
-        const matchQ = !k || `${r.month} ${r.category} ${r.title} ${r.tags.join(" ")} ${r.ingredients} ${(r.steps || []).join(" ")} ${r.memo}`.toLowerCase().includes(k);
+        const matchCat = activeCat === "すべて" || r.cat === activeCat;
+        const matchQ = !k || `${r.month} ${r.cat} ${r.title} ${r.tags.join(" ")} ${r.ing} ${(r.steps || []).join(" ")} ${r.memo}`.toLowerCase().includes(k);
         return matchCat && matchQ;
       });
 
@@ -574,9 +313,9 @@
       summary.textContent = `表示中：${filtered.length} / ${RECIPES_DATA.length} 品`;
       content.innerHTML = filtered.map(r => `
         <article class="card" data-id="${r.id}">
-          <div class="thumb">${r.svg}</div>
+          <div class="thumb">${renderArt(r)}</div>
           <div class="card-body">
-            <div class="meta"><span>${r.month}</span><span>${r.category}</span></div>
+            <div class="meta"><span>${r.month}</span><span>${r.cat}</span></div>
             <h3 class="card-title">${r.title}</h3>
             <div class="tags">${r.tags.join("・")}</div>
           </div>
@@ -595,9 +334,6 @@
       mode = mode === "list" ? "month" : "list";
       viewToggle.textContent = mode === "list" ? "月別ノート表示" : "料理一覧表示";
       render();
-    });
-    document.getElementById("guideBtn").addEventListener("click", () => {
-      document.getElementById("guideModal").showModal();
     });
     q.addEventListener("input", render);
 
