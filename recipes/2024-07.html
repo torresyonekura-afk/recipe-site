@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>2024年7月 レシピ集</title>
+  <style>
+    :root {
+      --bg: #f9f6f0;
+      --surface: #fffdf9;
+      --border: #e3ddd2;
+      --text: #2c2824;
+      --muted: #6b635a;
+      --accent: #8b3a2b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0;
+      font-size: 19px;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+      color: var(--accent);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 18px 20px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb {
+      width: 100%;
+      height: 120px;
+      background: #f3efe6;
+      overflow: hidden;
+    }
+    .thumb svg, .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .body { padding: 12px 14px; }
+    .meta { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 4px; }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+      color: var(--accent);
+    }
+    h3 { margin: 8px 0 3px; font-size: 11px; color: var(--muted); }
+    p { margin: 0 0 6px; font-size: 13px; }
+    ol { margin: 0 0 8px; padding-left: 18px; font-size: 13px; }
+    .memo {
+      background: #f6f1e7;
+      border-left: 3px solid var(--accent);
+      padding: 5px 8px;
+      font-size: 12px;
+      border-radius: 0 4px 4px 0;
+    }
+    @media print {
+      header { display: none !important; }
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #fff; }
+      main {
+        max-width: none;
+        padding: 0;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .card { break-inside: avoid; border-radius: 6px; }
+      .thumb { height: 78px; }
+      .body { padding: 8px 10px; }
+      h2 { font-size: 13px; margin-bottom: 4px; }
+      p, ol, .memo { font-size: 10px; line-height: 1.35; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>2024年7月 レシピ集</h1>
+      <div style="display:flex;gap:8px;">
+        <a class="btn" href="../index.html">一覧へ戻る</a>
+        <button class="btn primary" type="button" onclick="window.print()">印刷する</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article id="r1" class="card">
+      <div class="thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f3efe6"/><path d="M22 44h76c0 18-16 28-38 28S22 62 22 44z" fill="#8b3a2b"/><ellipse cx="60" cy="43" rx="34" ry="10" fill="#e8dfd1"/><circle cx="52" cy="42" r="5" fill="#4f6d4a"/><circle cx="70" cy="44" r="4" fill="#c96a3b"/></svg></div>
+      <div class="body">
+        <div class="meta"><span>2024-07</span><span>ご飯・汁物</span></div>
+        <h2>西瓜のスープ</h2>
+        <h3>材料</h3><p>すいか</p>
+        <h3>手順</h3><ol><li>ていねいに種を取り除き、一口大に切ったすいかをミキサーにかける。</li><li>冷たくしてどうぞ。</li></ol>
+        <div class="memo">メモ：手書きノート記載どおり。</div>
+      </div>
+    </article>
+
+    <article id="r2" class="card">
+      <div class="thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f3efe6"/><path d="M26 54q34-24 68 0" stroke="#3f6b45" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="76" cy="34" r="6" fill="#d9a441"/></svg></div>
+      <div class="body">
+        <div class="meta"><span>2024-07</span><span>副菜</span></div>
+        <h2>ビーツと玉ねぎのマリネ</h2>
+        <h3>材料</h3><p>ビーツ、玉ねぎ、塩、コショー、ワインビネガー、オリーブオイル</p>
+        <h3>手順</h3><ol><li>塩・コショー・ワインビネガー・オリーブオイルでマリネする。</li></ol>
+        <div class="memo">メモ：手書きノート記載どおり。</div>
+      </div>
+    </article>
+
+    <article id="r3" class="card">
+      <div class="thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f3efe6"/><circle cx="60" cy="44" r="22" fill="#d96b27"/><path d="M60 22l6-9-6 3-6-3z" fill="#3f6b45"/></svg></div>
+      <div class="body">
+        <div class="meta"><span>2024-07</span><span>副菜</span></div>
+        <h2>南瓜のマリネ</h2>
+        <h3>材料</h3><p>南瓜、塩、コショー、ワインビネガー（バルサミコ酢でも）、タイム、レーズン</p>
+        <h3>手順</h3><ol><li>素揚げして、塩・コショー・ワインビネガー（バルサミコ酢でも）、タイム、レーズンを合わせる。</li></ol>
+        <div class="memo">メモ：手書きノート記載どおり。</div>
+      </div>
+    </article>
+
+    <article id="r4" class="card">
+      <div class="thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f3efe6"/><path d="M26 54q34-24 68 0" stroke="#3f6b45" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="76" cy="34" r="6" fill="#d9a441"/></svg></div>
+      <div class="body">
+        <div class="meta"><span>2024-07</span><span>副菜</span></div>
+        <h2>ラタトゥユ</h2>
+        <h3>材料</h3><p>完熟のトマトで作ったトマトソース、ズッキーニ、茄子、塩、コショー、オリーブオイル、パプリカ、ピーマン、セロリ、玉ねぎ</p>
+        <h3>手順</h3><ol><li>ズッキーニ、茄子は大きめに切り、バットに並べ、塩・コショーして水分が出るまで放置する。</li><li>水分をペーパータオルでふき取り、オリーブオイルで揚げる。</li><li>パプリカ、ピーマンは230℃のオーブンで20〜25分焼き、皮をむいて種を取り一口大にする。</li><li>セロリ、玉ねぎは2cm角切りにして素揚げし、トマトソースと合わせる。</li></ol>
+        <div class="memo">メモ：手書きノート記載どおり。</div>
+      </div>
+    </article>
+
+    <article id="r5" class="card">
+      <div class="thumb"><svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#f3efe6"/><circle cx="60" cy="42" r="22" fill="#c79546"/><circle cx="60" cy="42" r="12" fill="#6b3e26"/></svg></div>
+      <div class="body">
+        <div class="meta"><span>2024-07</span><span>菓子</span></div>
+        <h2>ポルチーニとゴルゴンゾーラのタルト</h2>
+        <h3>材料</h3><p>薄力粉 220g、バター 200g、砂糖、塩、卵 1、ポルチーニ、イタリアンパセリ、にんにく、ゴルゴンゾーラ、パルミジャーノ、卵 1、生クリーム 100ml、カイエンペッパー</p>
+        <h3>手順</h3><ol><li>タルト型に生地を敷き、180℃で20分（重石あり）、重石をはずして10分、とき卵をぬって10分焼く。</li><li>バター・オリーブオイルを熱し、イタリアンパセリ・にんにくみじん・ポルチーニ・戻し汁を加えて煮詰める。</li><li>ゴルゴンゾーラ・パルミジャーノ・卵1・生クリーム100ml・カイエンペッパー・塩コショーを加える。</li><li>焼き上がったタルト台に流し、200℃で15〜18分焼く。</li></ol>
+        <div class="memo">メモ：手書きノート記載どおり。</div>
+      </div>
+    </article>
+
+    <article id="r6" class="card">
+      <div class="thumb"><img src="../photos/2024-07-r6.jpg" alt="太刀魚のオーブン焼き"></div>
+      <div class="body">
+        <div class="meta"><span>2024-07</span><span>主菜</span></div>
+        <h2>鮎のコンフィ 又は 太刀魚のオーブン焼き</h2>
+        <h3>材料</h3><p>鮎（コンフィ用）又は 太刀魚（オーブン焼き用）</p>
+        <h3>手順</h3><ol><li>手書きノート記載どおり。</li></ol>
+        <div class="memo">メモ：コンフィ又はオーブン焼き。</div>
+      </div>
+    </article>
+
+    <article id="r7" class="card">
+      <div class="thumb"><svg viewBox="0 0 120
