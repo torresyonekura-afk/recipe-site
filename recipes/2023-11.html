@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>2023年11月 レシピ集（完全版）</title>
+  <style>
+    :root {
+      --bg: #f9f6f0;
+      --surface: #fffdf9;
+      --border: #e3ddd2;
+      --text: #2c2824;
+      --muted: #6b635a;
+      --accent: #8b3a2b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; font-family: "Hiragino Sans", "Yu Gothic", sans-serif; background: var(--bg); color: var(--text); }
+    .top { max-width: 1040px; margin: 0 auto 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .top a, .top button { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 8px 12px; border-radius: 6px; text-decoration: none; font-size: 13px; cursor: pointer; }
+    .top button { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; break-inside: avoid; }
+    .thumb { width: 100%; height: 96px; border-radius: 6px; background: #f3efe6; overflow: hidden; margin-bottom: 10px; }
+    .thumb svg, .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    h2 { margin: 0 0 8px; font-size: 16px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    h3 { margin: 8px 0 3px; font-size: 12px; color: var(--muted); }
+    p, ul, ol { margin: 0 0 6px; font-size: 12.5px; line-height: 1.55; }
+    ul, ol { padding-left: 18px; }
+    .memo { background: #f6f1e7; border-left: 3px solid var(--accent); padding: 6px 8px; font-size: 12px; border-radius: 0 4px 4px 0; }
+    @media print {
+      .top { display: none; }
+      @page { size: A4 portrait; margin: 8mm; }
+      body { padding: 0; background: #fff; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .card { padding: 8px; border-radius: 6px; }
+      .thumb { display: grid; grid-template-columns: 1fr; height: 52px; margin-bottom: 5px; }
+      h2 { font-size: 12px; margin-bottom: 4px; padding-bottom: 2px; }
+      h3 { font-size: 9.5px; margin: 4px 0 1px; }
+      p, ul, ol, .memo { font-size: 9px; line-height: 1.32; margin-bottom: 3px; }
+      .memo { padding: 3px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a href="../index.html">← トップへ戻る</a>
+    <button type="button" onclick="window.print()">A4縦2列で印刷</button>
+  </div>
+
+  <main class="grid">
+    <article id="r1" class="card">
+      <div class="thumb"><svg viewBox="0 0 120 80"><ellipse cx="60" cy="48" rx="42" ry="18" fill="#d9c6a5"/><path d="M22 44h76c0 18-16 28-38 28S22 62 22 44z" fill="#8b3a2b"/><circle cx="52" cy="45" r="5" fill="#4f6d4a"/><circle cx="70" cy="47" r="4" fill="#c96a3b"/></svg></div>
+      <h2>1. そば雑炊</h2>
+      <h3>材料</h3>
+      <p>そば米、大根、人参、里芋、鶏もも肉、しめじ、えのき、せり、だし汁、醤油・塩・酒（適量）</p>
+      <h3>手順</h3>
+      <ol>
+        <li>そば米は水洗いし、ざるに上げて水気を切る。野菜・鶏もも肉は食べやすい大きさに切る。</li>
+        <li>鍋にだし汁を温め、下ごしらえした具材とそば米を加えて火が通るまで煮る。</li>
+        <li>調味料で味を調え、仕上げにせりを散らして火を止める。</li>
+      </ol>
+      <div class="memo">メモ：煮込みすぎると粘りが出るので、仕上げのタイミングを調整する。</div>
+    </article>
+
+    <article id="r2" class="card">
+      <div class="thumb"><svg viewBox="0 0 120 80"><ellipse cx="60" cy="42" rx="38" ry="16" fill="#6b7f96"/><path d="M28 42c16 9 48 9 64 0" stroke="#e9eef2" stroke-width="4" fill="none"/><circle cx="84" cy="39" r="3" fill="#222"/></svg></div>
+      <h2>2. 〆鯖</h2>
+      <h3>材料</h3>
+      <p>真鯖、塩、米酢、砂糖、利尻昆布</p>
+      <h3>手順</h3>
+      <ol>
+        <li>鯖に塩を振って1〜2時間おき、余分な水分を出す。</li>
+        <li>水洗いしてキッチンペーパーで水気を丁寧に拭き取る。</li>
+        <li>米酢・砂糖を合わせた調味液と利尻昆布に浸して〆る。</li>
+      </ol>
+      <div class="memo">メモ：皮目を残してそぎ切りにし、酢締め具合を見て引き上げる。</div>
+    </article>
+
+    <article id="r3" class="card">
+      <div class="thumb"><svg viewBox="0 0 120 80"><circle cx="42" cy="46" r="15" fill="#b87a4b"/><circle cx="68" cy="42" r="13" fill="#7c4a2d"/><circle cx="78" cy="54" r="9" fill="#c96a3b"/></svg></div>
+      <h2>3. 里芋・鶏手羽中・しいたけ 煮合わせ</h2>
+      <h3>材料</h3>
+      <p>鶏手羽中、里芋、干ししいたけ、生姜、紅葉人参、醤油、酒、ざらめ、だし</p>
+      <h3>手順</h3>
+      <ol>
+        <li>手羽中に醤油を軽くふり、生姜とともにフライパンで焼き色を付ける。</li>
+        <li>鍋にだし・酒・ざらめ・醤油と、下茹でした里芋・戻した干ししいたけ・手羽中を入れる。</li>
+        <li>落とし蓋をして弱火でゆっくり煮含め、紅葉人参を添える。</li>
+      </ol>
+      <div class="memo">メモ：冷ます過程で味が染みるので、一度休ませてから温め直す。</div>
+    </article>
+
+    <article id="r4" class="card">
+      <div class="thumb"><svg viewBox="0 0 120 80"><path d="M26 54q34-24 68 0" stroke="#3f6b45" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="76" cy="34" r="6" fill="#d9a441"/></svg></div>
+      <h2>4. 秋色煮浸し</h2>
+      <h3>材料</h3>
+      <p>ほうれん草、春菊、しめじ、えのき、だし、みりん、薄口醤油、柚子コショー</p>
+      <h3>手順</h3>
+      <ol>
+        <li>だし・みりん・薄口醤油で煮浸し地を作り、冷ましておく。</li>
+        <li>ほうれん草・春菊は茹でて冷水にとり、絞って切る。しめじ・えのきもさっと茹でる。</li>
+        <li>煮浸し地に浸し、器に盛って柚子コショーを添える。</li>
+      </ol>
+      <div class="memo">メモ：春菊と柚子コショーの香りを飛ばさないよう仕上げに合わせる。</div>
+    </article>
+
+    <article id="r5" class="card">
+      <div class="thumb"><svg viewBox="0 0 120 80"><circle cx="60" cy="44" r="22" fill="#d96b27"/><path d="M60 22l6-9-6 3-6-3z" fill="#3f6b45"/></svg></div>
+      <h2>5. 柿釜</h2>
+      <h3>材料</h3>
+      <p>柿、大根、人参、甘酢（酢・砂糖・塩）</p>
+      <h3>手順</h3>
+      <ol>
+        <li>柿は上部を切り落として種と果肉をくり抜き、器にする。</li>
+        <li>大根・人参は細切りまたはいちょう切りにして塩もみし、水気を絞る。</li>
+        <li>刻んだ柿の実と野菜を甘酢で和え、柿の器に詰める。</li>
+      </ol>
+      <div class="memo">メモ：熟しすぎない硬めの柿を使うと形が崩れにくい。</div>
+    </article>
+
+    <article id="r6" class="card">
+      <div class="thumb"><svg viewBox="0 0 120 80"><rect x="34" y="28" width="52" height="28" rx="10" fill="#d49b4b"/><circle cx="60" cy="24" r="6" fill="#c96a3b"/></svg></div>
+      <h2>6. 揚げ出し蓮もち</h2>
+      <h3>材料</h3>
+      <p>れんこん、白玉粉、砂糖、塩、揚げ油、天つゆ、もみじおろし、万能ねぎ</p>
+      <h3>手順</h3>
+      <ol>
+        <li>れんこんはすりおろし、白玉粉・砂糖・塩と合わせてよく練る。</li>
+        <li>成形して蒸し器で蒸し、粗熱を取ってから170〜180℃の油で揚げる。</li>
+        <li>器に盛り、温かい天つゆを張り、もみじおろしと万能ねぎをのせる。</li>
+      </ol>
+      <div class="memo">メモ：水気をしっかり切った生地を使うと揚げ崩れしにくい。</div>
+    </article>
+
+    <article id="r7" class="card">
+      <div class="thumb"><svg viewBox="0 0 120 80"><ellipse cx="60" cy="46" rx="34" ry="18" fill="#e8dfd1"/><circle cx="48" cy="44" r="4" fill="#7c4a2d"/><circle cx="66" cy="49" r="4" fill="#9e3b33"/></svg></div>
+      <h2>7. おから</h2>
+      <h3>材料</h3>
+      <p>おから、牛切り落とし、あさり、ボイルほたて、油揚げ、しらたき、えのき、干ししいたけ、ごぼう、わけぎ、昆布、だし・調味料</p>
+      <h3>手順</h3>
+      <ol>
+        <li>ごぼう・油揚げ・しらたき・干ししいたけ・えのきを下ごしらえする。</li>
+        <li>牛切り落とし・あさり・ほたてと具材を炒め、だしと調味料で煮る。</li>
+        <li>おからを加えて水分を飛ばしながら炒り煮し、わけぎを混ぜる。</li>
+      </ol>
+      <div class="memo">メモ：魚介の旨味が出るので、塩分は味見しながら調整する。</div>
+    </article>
+
+    <article id="r8" class="card">
+      <div class="thumb"><svg viewBox="0 0 120 80"><path d="M24 46h72c0 16-15 24-36 24S24 62 24 46z" fill="#7c4a2d"/><circle cx="52" cy="42" r="8" fill="#c85a8a"/><circle cx="68" cy="44" r="7" fill="#c85a8a"/></svg></div>
+      <h2>8. 十五穀米のさつま芋ごはん</h2>
+      <h3>材料</h3>
+      <p>米、十五穀米、さつま芋、塩・酒（適量）</p>
+      <h3>手順</h3>
+      <ol>
+        <li>さつま芋は角切りにして約30分水にさらし、水気を切る。</li>
+        <li>洗米した米に十五穀米と規定の水加減を合わせ、調味料を軽く加える。</li>
+        <li>さつま芋をのせて炊飯し、崩さないようさっくり混ぜる。</li>
+      </ol>
+      <div class="memo">メモ：炊き上がりの蒸らし時間をしっかり取るとホクホクに仕上がる。</div>
+    </article>
+
+    <article id="r9" class="card">
+      <div class="thumb"><svg viewBox="0 0 120 80"><circle cx="60" cy="42" r="24" fill="#c79546"/><circle cx="60" cy="42" r="14" fill="#6b3e26"/></svg></div>
+      <h2>9. 残月</h2>
+      <h3>材料</h3>
+      <p>卵黄2個、全卵1個、砂糖80g、薄力粉100g、ベーキングパウダー小さじ1/2、水あめ、生姜汁、こしあん</p>
+      <h3>手順</h3>
+      <ol>
+        <li>こしあんを20gずつ丸めておく。</li>
+        <li>卵黄・全卵・砂糖を泡立て、水あめと生姜汁、ふるった粉類を混ぜて生地を作る。</li>
+        <li>生地であんを包み、焼き色がつくまで焼いて冷ます。</li>
+      </ol>
+      <div class="memo">メモ：生姜汁の量でキレが変わるため、生地の甘さとのバランスを見る。</div>
+    </article>
+  </main>
+</body>
+</html>
